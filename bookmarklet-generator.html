@@ -18,9 +18,9 @@ document.getElementById("make").onclick=()=>{
     if(location.hostname!=="lanista.se"&&location.hostname!=="www.lanista.se")return alert("Öppna lanista.se innan du kör bokmärket.");
     const get=async u=>{const r=await fetch(u,{credentials:"include"});if(!r.ok)throw new Error(`${u}: HTTP ${r.status}`);return r.json()};
     const unwrap=x=>Array.isArray(x)?x:(Array.isArray(x?.data)?x.data:Array.isArray(x?.members)?x.members:Array.isArray(x?.bosses)?x.bosses:[]);
-    const active=unwrap(await get("/api/clans/2/bosses/active"));
+    const active=unwrap(await get("/api/clans/3/bosses/active"));
     const available=unwrap(await get("/api/clans/bosses/available"));
-    const memberRaw=unwrap(await get("/api/clans/2/members?paginate=false"));
+    const memberRaw=unwrap(await get("/api/clans/3/members?paginate=false"));
 
     // Medlemslistan är källan för klanmedlemskap. Stall används inte
     // för att filtrera bort medlemmar eftersom API-svaret kan variera.
@@ -53,7 +53,7 @@ document.getElementById("make").onclick=()=>{
       let attempts=[];
       let attemptError="";
       try{
-        attempts=unwrap(await get(`/api/clans/2/bosses/${b.id}/attempts`));
+        attempts=unwrap(await get(`/api/clans/3/bosses/${b.id}/attempts`));
       }catch(e){
         attemptError=e.message;
       }
